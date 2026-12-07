@@ -227,6 +227,15 @@
       "build": false
     },
     {
+      "tag": "11.0-powerpc",
+      "release": "11.0",
+      "arch": "powerpc",
+      "sync": "rsync,scp,sshfs,nfs,tar",
+      "shutdown": "/sbin/shutdown -p now",
+      "desktop": false,
+      "build": true
+    },
+    {
       "tag": "11.0-microvm",
       "release": "11.0-microvm",
       "arch": "x86_64",
