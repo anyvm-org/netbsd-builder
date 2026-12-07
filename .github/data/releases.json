@@ -191,6 +191,15 @@
       "build": false
     },
     {
+      "tag": "10.2-i386",
+      "release": "10.2",
+      "arch": "i386",
+      "sync": "rsync,scp,sshfs,nfs,tar",
+      "shutdown": "/sbin/shutdown -p now",
+      "desktop": false,
+      "build": true
+    },
+    {
       "tag": "11.0",
       "release": "11.0",
       "arch": "x86_64",
@@ -225,6 +234,15 @@
       "shutdown": "/sbin/shutdown -p now",
       "desktop": false,
       "build": false
+    },
+    {
+      "tag": "11.0-i386",
+      "release": "11.0",
+      "arch": "i386",
+      "sync": "rsync,scp,sshfs,nfs,tar",
+      "shutdown": "/sbin/shutdown -p now",
+      "desktop": false,
+      "build": true
     },
     {
       "tag": "11.0-powerpc",
@@ -279,6 +297,15 @@
       "shutdown": "/sbin/shutdown -p now",
       "desktop": false,
       "build": false
+    },
+    {
+      "tag": "11.1-i386",
+      "release": "11.1",
+      "arch": "i386",
+      "sync": "rsync,scp,sshfs,nfs,tar",
+      "shutdown": "/sbin/shutdown -p now",
+      "desktop": false,
+      "build": true
     },
     {
       "tag": "11.1-powerpc",
