@@ -15,7 +15,9 @@ which disk do you want to install | enter | 60
 What would you like to do | string b ; enter | 60
 Partition sizes ok | string x ; enter | 60
 ready to install NetBSD on your hard disk | string b ; enter | 60
-Installation without X11 | string b ; enter | 120
+# The disk is labelled and newfs'd before this menu shows. Under TCG that
+# took longer than 120 s in a local 11.1 build (the opts step timed out).
+Installation without X11 | string b ; enter | 600
 Your disk is now ready | enter | 60
 sysinst will give you the opportunity | enter | 3600
 Changing local password for root | enter | 60
