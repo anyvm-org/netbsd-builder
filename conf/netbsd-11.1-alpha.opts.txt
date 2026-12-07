@@ -14,7 +14,9 @@ which disk do you want to install | enter | 60
 What would you like to do | string b ; enter | 60
 Partition sizes ok | string x ; enter | 60
 ready to install NetBSD on your hard disk | string b ; enter | 60
-Installation without X11 | string b ; enter | 120
+# The disk is labelled and newfs'd before this menu shows; the same TCG
+# step outran 120 s on macppc, so allow the same 600 s here.
+Installation without X11 | string b ; enter | 600
 Your disk is now ready | enter | 60
 sysinst will give you the opportunity | enter | 3600
 # The "Changing local password for root" / "New password:" prompt does not
