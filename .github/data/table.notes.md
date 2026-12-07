@@ -52,3 +52,5 @@
 <!-- shelved: 8.0 -->
 <!-- shelved: 8.1 -->
 <!-- shelved: 8.2 -->
+<!-- shelved: 10.0-i386 -->
+<!-- shelved: 10.1-i386 -->
