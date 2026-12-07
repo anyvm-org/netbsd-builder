@@ -134,7 +134,7 @@
       "sync": "scp,sshfs,nfs,rsync,tar",
       "shutdown": "/sbin/shutdown -p now",
       "desktop": false,
-      "build": true
+      "build": false
     },
     {
       "tag": "10.1",
@@ -161,7 +161,7 @@
       "sync": "scp,sshfs,nfs,rsync,tar",
       "shutdown": "/sbin/shutdown -p now",
       "desktop": false,
-      "build": true
+      "build": false
     },
     {
       "tag": "10.2",
@@ -188,7 +188,7 @@
       "sync": "scp,sshfs,nfs,rsync,tar",
       "shutdown": "/sbin/shutdown -p now",
       "desktop": false,
-      "build": true
+      "build": false
     },
     {
       "tag": "11.0",
@@ -224,7 +224,7 @@
       "sync": "scp,sshfs,nfs,tar",
       "shutdown": "/sbin/shutdown -p now",
       "desktop": false,
-      "build": true
+      "build": false
     },
     {
       "tag": "11.0-microvm",
@@ -269,7 +269,7 @@
       "sync": "scp,sshfs,nfs,tar",
       "shutdown": "/sbin/shutdown -p now",
       "desktop": false,
-      "build": true
+      "build": false
     },
     {
       "tag": "11.1-powerpc",
