@@ -16,7 +16,7 @@ All the supported releases are here:
 |---------|---------|---------|---------|---------|---------|---------|
 | 11.1 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) |
 | 11.1-microvm | ✅ (rsync,scp,sshfs,tar) | — | — | — | — | — |
-| 11.0 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (scp,sshfs,nfs,tar) | — | — |
+| 11.0 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — |
 | 11.0-microvm | ✅ (rsync,scp,sshfs,tar) | — | — | — | — | — |
 | 10.2 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | ✅ (scp,sshfs,nfs,rsync,tar) | — | — |
 | 10.1 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | ✅ (scp,sshfs,nfs,rsync,tar) | — | — |
@@ -41,7 +41,10 @@ All the supported releases are here:
 > OpenBIOS from QEMU 11.1, published here as the `openbios-ppc` release asset
 > (older QEMU bundles one that cannot find the root disk). clipper has no SRM
 > console, so anyvm loads the alpha kernel directly from the
-> `netbsd-<release>-alpha-kernel` release asset.
+> `netbsd-<release>-alpha-kernel` release asset. powerpc starts at 11.0 and
+> alpha at 11.1: the 10.2 macppc kernel prints nothing once OpenBIOS loads
+> it from the boot partition, and the 10.2 and 11.0 alpha kernels hang on
+> clipper right after attaching `mcclock0` (QEMU 8.2 and 10.2 alike).
 
 > **Note:** NetBSD sparc64 runs under QEMU `sun4u` (TCG only). All releases
 > ship a single-IDE-disk image. The CMD646 IDE "lost interrupt" wedge that
