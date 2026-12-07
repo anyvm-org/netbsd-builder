@@ -19,12 +19,7 @@ ready to install NetBSD on your hard disk | string b ; enter | 60
 Installation without X11 | string b ; enter | 600
 Your disk is now ready | enter | 60
 sysinst will give you the opportunity | enter | 3600
-# The "Changing local password for root" / "New password:" prompt does not
-# reliably show up in the captured screen text on alpha (it arrived in 3 s
-# in one build and never in the next), so anchor on the explanation printed
-# just before it. Wait before the enter: sent at once, it can land before
-# passwd reads the tty and be lost, leaving passwd waiting.
-has not yet been initialized | sleep 15 ; enter | 300
+New password: | enter | 300
 cryptographically strong | string x ; enter | 60
 Finished configuring | string a ; enter | 60
 Available interfaces | enter | 60

@@ -4,7 +4,7 @@
 #
 # QEMU's clipper machine has no SRM console, so an alpha image cannot boot
 # from its own disk: build.py and anyvm.py both load the kernel directly
-# (-kernel, root=/dev/wd0a). anyvm.py downloads it from THIS builder's
+# (-kernel, root=/dev/sd0a). anyvm.py downloads it from THIS builder's
 # release at the image's pinned version (profile.json "kernel_asset"),
 # like the MICROVM kernel (files/fetch-microvm-kernel.sh).
 #
