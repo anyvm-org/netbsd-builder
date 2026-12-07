@@ -56,6 +56,10 @@ All the supported releases are here:
 > CAVEAT: macOS / Windows hosts can't run that x86_64 patched
 > tarball, so there sparc64 falls back to the system QEMU and can still wedge
 > under heavy concurrent I/O -- a re-run usually succeeds.
+> The sparc64 images are not rebuilt from v2.3.0 on: their confs need
+> pkgsrc's sparc64 `tree` and `fuse-sshfs` packages, and no mirror has
+> served a sparc64 package set with them since 2026-11-16. The v2.2.9
+> sparc64 images, and the patched QEMU published beside them, stay in use.
 
 > **Note:** `11.0-microvm` is a fast-boot VARIANT of 11.0 (same install,
 > same userspace): anyvm boots NetBSD's official MICROVM kernel directly on
