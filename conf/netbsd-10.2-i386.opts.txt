@@ -1,0 +1,91 @@
+#
+# wait screen text  | press key | timeout seconds
+#
+# NetBSD 10.2 i386 sysinst answer file.
+#
+# EVERY line must carry the third (timeout) column. The installer driver
+# treats an empty timeout as "wait forever", so a single unbounded line turns
+# any guest that dies mid-install into a job that spins "(no new screen text)"
+# until the 6 h CI ceiling or a human kills it. That is not hypothetical: these
+# 9.x/10.x kernels take random fatal page faults on the runners' KVM (2026-07-27
+# a 10.0 panicked in wm(4)'s PHY tick and a 9.1 dropped into DDB at "Stopped in
+# pid 1.1 (init)", burning 1.5 h and 3.5 h respectively). With every line
+# bounded, a dead guest fails the build in minutes and rerun.yml retries it.
+#
+# Values are deliberately generous, not tight: a timeout here is a crash
+# backstop, not a performance budget. Observed times on a healthy VNC+OCR run
+# are 4-20 s per menu step and ~110 s for set extraction, so 300 s / 1800 s
+# leave >10x headroom while still bounding the failure.
+
+# This sequence expects the keyboard menu before the main menu.
+Installation | enter | 200
+
+Keyboard type | enter | 300
+
+Upgrade NetBSD on a hard disk | enter | 300
+
+After you enter the partition | down ; enter | 300
+
+Available disks | enter | 300
+
+MBR | enter | 300
+
+You should only change the geometry | enter | 300
+
+Use default partition sizes | down ; enter | 300
+
+
+Change input | enter | 300
+
+
+we are now ready to install | down ; enter | 300
+
+
+Bootblocks | enter | 300
+
+
+Installation without X11 | down ; enter | 300
+
+# Distribution medium menu: cursor defaults to "a: CD-ROM" -- just press
+# enter to install sets straight from the boot ISO. Use the menu header
+# "Install from" as the OCR anchor (the literal "FTP" anchor that
+# previous releases used got mis-OCR'd as "FIP" and never matched).
+# All network / hostname / sshd config below happens in the post-install
+# "Configure additional items" sub-menu, NOT during the install itself.
+Install from | enter | 300
+
+
+# Set extraction from the ISO runs before this screen -- the slow step.
+sysinst will give you the opportunity  | enter | 1800
+
+
+Changing local password for root | enter | 300
+
+
+Configure the additional |  string a ; enter | 300
+
+
+
+Which network device would you like to use | enter | 300
+
+
+
+To be able to use the network  | enter | 300
+
+
+
+Perform autoconf | enter ; sleep 20 ; string netbsd ; enter ; sleep 3; enter; sleep 3; enter| 10
+
+
+
+Is the network information you entered accurate | enter | 300
+
+#Enable sshd
+Fetch and unpack| string g ; enter ; sleep 1; string h ; enter ; sleep 1; string i ; enter ; sleep 1; string x ; enter | 300
+
+
+At a minimum | enter | 300
+
+
+#Reboot the computer
+Reboot the computer | string d ; enter; sleep 20 | 300
