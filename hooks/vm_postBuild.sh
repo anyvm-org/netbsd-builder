@@ -23,11 +23,6 @@ echo 'dhcpcd_flags="-4"' >> /etc/rc.conf
 echo 'postfix=NO' >> /etc/rc.conf
 
 
-echo 'name_servers="8.8.8.8 1.1.1.1"' >>/etc/resolvconf.conf
-
-resolvconf -u
-
-
 # Remove the boot loader countdown ("booting netbsd - starting in N seconds").
 # timeout=0 boots the default immediately (boot.cfg(5)). VERIFIED by a banner
 # test: on evbarm aarch64, efiboot >= 10.0 (rev 2.x) reads boot.cfg from the
