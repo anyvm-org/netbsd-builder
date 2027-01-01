@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/anyvm-org/netbsd-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/netbsd-builder/actions/workflows/build.yml)
 
-Latest: v2.3.5
+Latest: v2.3.6
 
 
 The image builder for `netbsd`
